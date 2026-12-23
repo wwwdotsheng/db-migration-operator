@@ -1,5 +1,9 @@
 # db-migration-operator
 
+> **旧版已停止维护**
+>
+> 项目正在重新设计和实现。本仓库保留了截至 2026 年 11 月 23 日的旧版代码和设计文档，仅供历史参考。
+
 这是我的毕业设计项目。我用 Go 和 Kubebuilder 写了一个 Kubernetes Operator，通过 `SchemaMigration` 资源管理单实例 MySQL 和 PostgreSQL 的数据库结构变更。
 
 这个项目主要解决两个问题。多个迁移要按依赖顺序执行。如果执行中途出错或控制器重启，下一轮协调要能判断该继续、补写状态，还是停下来等人工核对。
@@ -50,8 +54,8 @@ CERT_MANAGER_INSTALL_SKIP=true make test-e2e
 - [internal/controller](internal/controller) 负责 Reconcile、影子 Job 编排和 CR 状态更新。
 - [internal/adapter](internal/adapter) 负责数据库连接、版本查询、预演规格、迁移锁、账本和 SQL 执行。
 
-## 当前范围和下一步
+## 旧版实现范围与设计
 
 影子 Job 验证的是结构和 SQL 执行。真实库的锁等待、数据规模和业务请求延迟需要在单独的实验中验证。`changeType` 已有 `Expand`、`Contract` 和 `Mixed` 三种标记，在线收缩与应用发布编排仍处于设计阶段。
 
-下一步计划把 Controller 使用的数据库操作收敛到一个 Driver 接口。五个方法、锁内复查和重启恢复方案见 [设计文档](docs/design/README.md)。
+旧版曾计划将 Controller 使用的数据库操作统一到一个包含五个方法的 Driver 接口。该方案及锁内复查、重启恢复机制见 [设计文档](docs/design/README.md)。
